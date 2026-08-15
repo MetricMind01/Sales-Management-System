@@ -29,7 +29,6 @@ CREATE TABLE customer_sales (
     product_name VARCHAR(30),
     gross_sales DECIMAL(12,2),
     received_amount DECIMAL(12,2) DEFAULT 0.00,
-    -- pending_amount is automatically calculated 
     pending_amount DECIMAL(12,2) GENERATED ALWAYS AS (gross_sales - received_amount) STORED,
     status ENUM('Open', 'Close'),
     FOREIGN KEY (branch_id) REFERENCES branches(branch_id)
